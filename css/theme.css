@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --page: #0c111a;
+  --canvas: #101823;
+  --surface: #151e29;
+  --surface-raised: #202936;
+  --ink: #e9d9b5;
+  --muted: #b2a48b;
+  --gold: #c3a36a;
+  --gold-text: #c3a36a;
+  --control-border: #9b845d;
+  --action-bg: #c3a36a;
+  --action-ink: #0c111a;
+  --gold-light: #f1d59c;
+  --gold-dark: #745938;
+  --line: #65563d;
+  --grid: #8e7951;
+  --shadow: #020509;
+  --lens-center: #253541;
+  --lens-edge: #111a24;
+  --lens-ink: #e6c88d;
+  --plate: #111a24;
+  --focus: #f3d69c;
+  --star: #e8d4a5;
+  --panel: #141d28;
+  --ring: linear-gradient(
+    145deg,
+    #f1d4a0 0%,
+    #9b7845 17%,
+    #4c3825 29%,
+    #ba975c 47%,
+    #e5c089 57%,
+    #735432 72%,
+    #382b20 88%,
+    #b7955e 100%
+  );
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: 'Courier New', monospace;
+}
+:root[data-theme='parchment'] {
+  color-scheme: light;
+  --page: #e3d1a8;
+  --canvas: #e7d6ad;
+  --surface: #ead9b5;
+  --surface-raised: #f3e4c5;
+  --ink: #39291a;
+  --muted: #665135;
+  --gold: #805a2e;
+  --gold-text: #694619;
+  --control-border: #876b3e;
+  --action-bg: #694619;
+  --action-ink: #fff2d5;
+  --gold-light: #754b20;
+  --gold-dark: #62401e;
+  --line: #a88b58;
+  --grid: #856c40;
+  --shadow: #a18a63;
+  --lens-center: #eee0b9;
+  --lens-edge: #bd9e68;
+  --lens-ink: #65451f;
+  --plate: #e9d6ab;
+  --focus: #65451f;
+  --star: #876636;
+  --panel: #ebdab8;
+  --ring: linear-gradient(
+    145deg,
+    #f5dfaa,
+    #ad8149 25%,
+    #6c4928 38%,
+    #d0a96b 55%,
+    #f4d493 62%,
+    #946437 80%,
+    #bc9858
+  );
+}

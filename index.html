@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="app-release" content="20261227-r11.2" />
+    <meta name="theme-color" content="#101722" />
+    <title>2027 astrolabe</title>
+    <link rel="stylesheet" href="./css/theme.css?v=20261227-r11.2" />
+    <link rel="stylesheet" href="./css/styles.css?v=20261227-r11.2" />
+    <script type="module" src="./js/app.js?v=20261227-r11.2"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <span class="eyebrow">vision board project for handshake ai</span>
+        <h1>2027 astrolabe</h1>
+        <p>a roadmap for the year ahead</p>
+      </div>
+      <nav class="controls" aria-label="board controls">
+        <button id="theme" type="button" aria-pressed="false">
+          <span class="button-mark">◐</span><span id="theme-label">midnight observatory</span>
+        </button>
+        <button id="customize" type="button" aria-haspopup="dialog">
+          <span class="button-mark">✧</span> customize
+        </button>
+        <button id="export" type="button" aria-haspopup="dialog">
+          <span class="button-mark">↓</span> export wallpaper
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section
+        class="chart"
+        id="chart"
+        aria-label="interactive orbital roadmap"
+        aria-describedby="keyboard-help"
+      >
+        <svg
+          id="sky"
+          class="sky"
+          aria-hidden="true"
+          viewBox="0 0 1200 760"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <defs>
+            <radialGradient id="sky-glow">
+              <stop offset="0%" stop-color="currentColor" stop-opacity=".11" />
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+            </radialGradient>
+            <filter id="line-glow"><feGaussianBlur stdDeviation="3" /></filter>
+          </defs>
+          <g id="stars"></g>
+          <g id="sky-art">
+            <ellipse cx="600" cy="400" rx="650" ry="410" fill="url(#sky-glow)" />
+            <g id="grid"></g>
+            <g id="mechanism">
+              <g id="outer-ring"></g>
+              <g id="inner-ring"></g>
+            </g>
+            <g id="pivot">
+              <circle cx="600" cy="380" r="22" />
+              <circle cx="600" cy="380" r="9" />
+              <circle cx="600" cy="380" r="3" class="pivot-dot" />
+              <text x="600" y="415" text-anchor="middle">zenith</text>
+            </g>
+          </g>
+          <path id="trajectory-glow" class="trajectory glow" filter="url(#line-glow)" />
+          <path id="trajectory" class="trajectory" />
+          <g id="reticle" visibility="hidden">
+            <path id="reticle-lines" />
+            <path id="reticle-arc" />
+            <circle id="reticle-target" r="20" />
+            <text id="reticle-text"></text>
+          </g>
+        </svg>
+        <div class="chart-corner top-right" aria-hidden="true">north celestial <span>✦</span></div>
+        <p id="keyboard-help" class="sr-only">
+          Use Tab to focus a dial, Enter or Space to inspect it, arrow keys to move it, Shift plus
+          an arrow key to reorder, and Escape to close a dialog. On narrow screens the arrow keys
+          reorder dials.
+        </p>
+        <div class="stops" id="stops"></div>
+        <div class="chart-corner bottom-left" aria-hidden="true">
+          polar axis <span>·</span> 2027
+        </div>
+        <p class="hint">
+          <span class="desktop-hint"
+            >click any dial to read field notes · drag to chart a course</span
+          ><span class="mobile-hint">tap any dial to read field notes · drag to reorder</span>
+        </p>
+      </section>
+      <footer class="telemetry">
+        <div>
+          <span class="signal" aria-hidden="true"></span
+          ><output id="status" role="status" aria-live="polite">orbital chart stable</output>
+        </div>
+        <div class="readouts" aria-live="off">
+          <span>ra <output id="ra" aria-live="off">—</output></span
+          ><span>dec <output id="dec" aria-live="off">—</output></span
+          ><span>radius <output id="radius" aria-live="off">—</output></span
+          ><span>ω <output id="velocity" aria-live="off">—</output></span>
+        </div>
+      </footer>
+      <p id="storage-status" class="storage-status" role="status" hidden></p>
+      <div class="restore-row">
+        <button id="restore" type="button" hidden>↺ restore default</button>
+      </div>
+    </main>
+    <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">workshop</span>
+          <h2 id="drawer-title">customize your chart</h2>
+        </div>
+        <button type="button" data-close="drawer" aria-label="close customizer">×</button>
+      </div>
+      <div id="editor"></div>
+      <div class="drawer-actions">
+        <button id="add" type="button">+ add stop</button
+        ><button type="button" data-close="drawer" class="primary">done</button>
+      </div>
+    </dialog>
+    <dialog id="notes-dialog" class="dial-inspector" aria-labelledby="notes-title">
+      <button
+        id="notes-close"
+        class="inspector-close"
+        type="button"
+        aria-label="close field notes and return dial to chart"
+        title="return to chart"
+      >
+        ×
+      </button>
+      <div id="inspect-shell" class="inspect-shell">
+        <div id="inspect-dial-slot"></div>
+        <div class="inspect-caption">
+          <span id="notes-callsign" class="callsign"></span>
+          <h2 id="notes-title"></h2>
+          <p>click the dial to return · esc to close</p>
+        </div>
+      </div>
+      <section
+        id="inspect-reading"
+        class="reading-panel"
+        tabindex="0"
+        aria-label="full field notes"
+        hidden
+      ></section>
+    </dialog>
+    <dialog id="export-dialog" class="export-dialog" aria-labelledby="export-title">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">print works</span>
+          <h2 id="export-title">export wallpaper</h2>
+        </div>
+        <button type="button" data-close="export-dialog" aria-label="close export options">
+          ×
+        </button>
+      </div>
+      <p>choose an aspect ratio for your current chart</p>
+      <div class="export-options">
+        <button type="button" data-ratio="9:16" aria-pressed="true">
+          <span class="format phone"></span><strong>9:16</strong
+          ><small>phone lock screen</small></button
+        ><button type="button" data-ratio="4:5" aria-pressed="false">
+          <span class="format social"></span><strong>4:5</strong><small>social post</small>
+        </button>
+      </div>
+      <canvas
+        id="wallpaper-preview"
+        role="img"
+        aria-label="Preview of the selected wallpaper aspect ratio"
+      ></canvas>
+      <button type="button" class="primary" id="download-wallpaper">download wallpaper</button>
+      <p id="export-status" role="status" aria-live="polite"></p>
+    </dialog>
+  </body>
+</html>
