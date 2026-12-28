@@ -2,7 +2,9 @@
 
 ![Celestial chart banner with gold armillary sphere and windrose engravings](docs/screenshots/banner.webp)
 
-An interactive vision board for 2027, inspired by historical astronomical instruments. Built with HTML, CSS, JavaScript, SVG, and Canvas.
+An interactive vision board for 2027, inspired by historical astronomical instruments. Built with JavaScript, CSS, SVG, HTML, and Canvas.
+
+[Explore the 2027 Astrolabe](https://mountaincoding.github.io/2027-astrolabe/)
 
 ## Screenshots
 
